@@ -1,0 +1,23 @@
+<div>
+  <p>User {{ userInfo?.name }}</p>
+  <h4>Tasks:</h4>
+  <br />
+  <button (click)="handleShowAddTaskForm()">Add Task</button>
+  <br />
+
+  @if (selectedUserTasks.length > 0) {
+  <ul>
+    @for (task of selectedUserTasks; track task.id) {
+    <li>
+      <app-task [task]="task" (complete)="handleCompleteTask($event)"></app-task>
+    </li>
+    }
+  </ul>
+  }@else {
+  <p>No tasks for current user</p>
+  } @if (showAddTaskForm && userInfo?.id) {
+  <div>
+    <app-new-task [selectedUserId]="userInfo?.id || ''" (addTask)="handleAddTask($event)"></app-new-task>
+  </div>
+  }
+</div>

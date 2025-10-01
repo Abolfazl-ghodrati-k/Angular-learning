@@ -1,0 +1,7 @@
+<dialog open>
+  <form [formGroup]="taskForm" (ngSubmit)="handleAddTask()">
+    <input type="text" formControlName="title" />
+    <input type="text" formControlName="description" />
+    <button type="submit">add</button>
+  </form>
+</dialog>

@@ -1,0 +1,11 @@
+<div>
+  <div>
+    <h3>{{ task.title }}</h3>
+  </div>
+  <div>
+    <h6>{{ task.description }}</h6>
+  </div>
+  @if (!task.isCompleted) {
+  <button (click)="onCompleteTask()">Complete Task</button>
+  }
+</div>
