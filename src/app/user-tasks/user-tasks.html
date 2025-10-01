@@ -9,7 +9,7 @@
   <ul>
     @for (task of selectedUserTasks; track task.id) {
     <li>
-      <app-task [task]="task" (complete)="handleCompleteTask($event)"></app-task>
+      <app-task [task]="task"></app-task>
     </li>
     }
   </ul>
@@ -17,7 +17,7 @@
   <p>No tasks for current user</p>
   } @if (showAddTaskForm && userInfo?.id) {
   <div>
-    <app-new-task [selectedUserId]="userInfo?.id || ''" (addTask)="handleAddTask($event)"></app-new-task>
+    <app-new-task [selectedUserId]="userInfo?.id || ''" ></app-new-task>
   </div>
   }
 </div>

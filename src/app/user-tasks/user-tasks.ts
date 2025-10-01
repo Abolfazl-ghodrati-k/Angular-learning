@@ -1,6 +1,7 @@
 import { Component, computed, Input } from '@angular/core';
 import { Task } from './task/task';
 import { NewTask } from './new-task/new-task';
+import { TasksService } from './tasks.service';
 
 @Component({
   selector: 'app-user-tasks',
@@ -19,34 +20,13 @@ export class UserTasks {
 
   showAddTaskForm: boolean = false;
 
-  tasks: {
-    id: string;
-    userId: string;
-    isCompleted: boolean;
-    title: string;
-    description: string;
-  }[] = [];
+  constructor(private tasksService: TasksService) {}
 
   get selectedUserTasks() {
-    return this.tasks.filter((task) => task.userId === this.userInfo?.id);
-  }
-
-  handleCompleteTask(taskId: string) {
-    this.tasks = this.tasks.filter((task) => task.id !== taskId);
+    return this.tasksService.getUserTasks(this.userInfo?.id || '');
   }
 
   handleShowAddTaskForm() {
     this.showAddTaskForm = true;
-  }
-
-  handleAddTask(newTaskData: {
-    id: string;
-    userId: string;
-    isCompleted: boolean;
-    title: string;
-    description: string;
-  }) {
-    console.log({ newTaskData });
-    this.tasks.push(newTaskData);
   }
 }
